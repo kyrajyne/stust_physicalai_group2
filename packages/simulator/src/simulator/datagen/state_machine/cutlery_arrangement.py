@@ -60,7 +60,7 @@ _GRASP_RETREAT_PER_OBJECT: dict[str, float] = {
     "knife": 0.025,
 }
 
-_PLACE_OFFSET = 0.10
+_PLACE_OFFSET = 0.12
 
 _SUCCESS_MAX_DIST_XY = 0.15
 
@@ -217,13 +217,11 @@ class CutleryArrangementStateMachine(StateMachineBase):
 
         done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
 
-        fork_dist_xy = torch.norm(fork_pos[:, :2] - plate_pos[:, :2], dim=1)
-        knife_dist_xy = torch.norm(knife_pos[:, :2] - plate_pos[:, :2], dim=1)
-
-        done = torch.logical_and(done, fork_dist_xy <= _SUCCESS_MAX_DIST_XY)
-        done = torch.logical_and(done, knife_dist_xy <= _SUCCESS_MAX_DIST_XY)
-        done = torch.logical_and(done, fork_pos[:, 0] < plate_pos[:, 0]) # fork left
-        done = torch.logical_and(done, knife_pos[:, 0] > plate_pos[:, 0]) # knife right
+        # Same rule as eval/: 10 x 10 cm square, 12 cm beside the plate
+        for pos, side in ((fork_pos, -0.12), (knife_pos, 0.12)):
+            offset = pos[:, :2] - plate_pos[:, :2]
+            offset[:, 0] -= side
+            done = torch.logical_and(done, torch.all(torch.abs(offset) <= 0.05, dim=1))
 
         return done
 
