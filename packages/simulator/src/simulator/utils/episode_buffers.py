@@ -82,6 +82,8 @@ class EpisodeBuffers:
     def discard(self, env_id: int) -> None:
         buffer = self._buffers.pop(env_id, None)
         if buffer is not None:
+            if self.dataset.image_writer is not None:
+                self.dataset._wait_image_writer()
             self._remove_images(buffer["episode_index"])
 
     def discard_all(self) -> None:

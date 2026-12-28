@@ -146,6 +146,8 @@ def _make_recorder_manager_class():
             dataset = self._dataset_file_handler._lerobot_dataset
             # leisaac's handler raises NotImplementedError here; the collection scripts read it on resume.
             self._dataset_file_handler.get_num_episodes = lambda: dataset.meta.total_episodes
+            # Write camera PNGs in background threads; writing them in the step loop took most of the time.
+            dataset.start_image_writer(num_processes=0, num_threads=8)
             self._buffers = EpisodeBuffers(dataset)
 
         def record_post_step(self) -> None:
