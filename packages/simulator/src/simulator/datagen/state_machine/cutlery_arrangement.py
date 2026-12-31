@@ -275,7 +275,7 @@ class CutleryArrangementStateMachine(StateMachineBase):
         elif phase_in_cycle == 2:
             target_pos_w, gripper_cmd = self._phase_grasp(grasp_anchor_w, num_envs, device)
         elif phase_in_cycle == 3:
-            target_pos_w, gripper_cmd = self._phase_lift(obj_pos_w, num_envs, device)
+            target_pos_w, gripper_cmd = self._phase_lift(grasp_anchor_w, num_envs, device)
         elif phase_in_cycle == 4:
             target_pos_w, gripper_cmd = self._phase_move_above_place(place_target_w, num_envs, device)
         elif phase_in_cycle == 5:

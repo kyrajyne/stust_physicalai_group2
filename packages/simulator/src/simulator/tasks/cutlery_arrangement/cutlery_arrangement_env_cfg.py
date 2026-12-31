@@ -200,7 +200,7 @@ class CutleryArrangementEnvCfg(SingleArmFrankaTaskEnvCfg):
                     pose_ranges={
                         "knife": {
                             "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
+                            "y": (0.005, 0.05),
                             "z": (0.0, 0.0),
                         },
                         "fork": {
